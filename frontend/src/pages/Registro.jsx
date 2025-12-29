@@ -1,7 +1,12 @@
 
 const Registro = () => {
   return (
-    <h2>nuevo Registro</h2>
+    <section>
+				<h1 className="m-4">
+					Crea una cuenta y administra{" "}
+					<span className="text-orange-600">tus pacientes</span>
+				</h1>
+			</section>
   )
 }
 
