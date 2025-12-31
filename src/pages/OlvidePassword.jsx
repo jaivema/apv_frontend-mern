@@ -28,14 +28,12 @@ const OlvidePassword = () => {
 					</form>
 					<nav>
 						<Link to="/">
-							<p>Ya estás registrado?</p>{" "}
-							<p>
-								<span className="highlight">Inicia sesión</span>
-							</p>
+							<p>Ya estás registrado?</p>
+							<p className="highlight">Inicia sesión</p>
 						</Link>
 						<Link to="/registro">
-							<p>No tienes una cuenta?</p>{" "}
-							<span className="highlight">Regístrate</span>
+							<p>No tienes una cuenta?</p>
+							<p className="highlight">Regístrate</p>
 						</Link>
 					</nav>
 				</div>

@@ -8,7 +8,10 @@ const Registro = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [repetirPassword, setRepetirPassword] = useState("");
+
 	const [alerta, setAlerta] = useState({ msg: "", error: false });
+
+	const URL_BACKEND = import.meta.env.VITE_BACKEND_URL;
 
 	const validaciones = () => {
 		if ([nombre, email, password, repetirPassword].includes("")) {
@@ -39,14 +42,14 @@ const Registro = () => {
 		e.preventDefault();
 		validaciones();
 		try {
-			const url = "http://localhost:4000/api/veterinarios/registrar";
-			const response = await axios.post(url, {
+			const url = `${URL_BACKEND}/veterinarios/registrar`
+			await axios.post(url, {
 				nombre,
 				email,
 				password,
 			});
 
-			setAlerta({ msg: "Cuenta creada exitosamente", error: false });
+			setAlerta({ msg: "Cuenta creada exitosamente, revisa tu correo", error: false });
 
 			reiniciaFormulario();
 		} catch (error) {
@@ -127,9 +130,12 @@ const Registro = () => {
 						</div>
 						<nav>
 							<Link to="/">
-								<p>Ya estás registrado?</p> <p>Inicia sesión</p>
+								<p>Ya estás registrado?</p>
+								<p className="highlight">Inicia sesión</p>
 							</Link>
-							<Link to="/olvide-password">Olvidé mi password</Link>
+							<Link to="/olvide-password">
+								<p>Olvidé mi password</p>
+							</Link>
 						</nav>
 					</form>
 				</div>
