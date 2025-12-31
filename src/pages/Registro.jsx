@@ -1,46 +1,78 @@
 import { Link } from "react-router";
 import { useState } from "react";
+import axios from "axios";
+import Alerta from "../components/Alerta";
 
 const Registro = () => {
-	const [nombre, setNombre] = useState();
-	const [email, setEmail] = useState();
-	const [password, setPassword] = useState();
-	const [repetirPassword, setRepetirPassword] = useState();
+	const [nombre, setNombre] = useState("");
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [repetirPassword, setRepetirPassword] = useState("");
+	const [alerta, setAlerta] = useState({ msg: "", error: false });
 
-	const handleSubmit = e => {
-		e.preventDefault();
-		if ([
-			nombre,
-			email,
-			password,
-			repetirPassword
-		].includes("")) {
-			console.error("Todos los campos son obligatorios");
-			return
+	const validaciones = () => {
+		if ([nombre, email, password, repetirPassword].includes("")) {
+			setAlerta({ msg: "Todos los campos son obligatorios", error: true });
+			return;
 		}
-
 		if (password !== repetirPassword) {
-			console.error("Los password no son iguales");
-			return
+			setAlerta({ msg: "Las palabras clave no son iguales", error: true });
+			return;
 		}
 		if (password.length < 6) {
-			console.error("El password es muy corto, mínimo 6 carácteres");
-			return
+			setAlerta({
+				msg: "Palabra clave muy corta, mínimo 6 carácteres",
+				error: true,
+			});
+			return;
 		}
 	};
+
+	const reiniciaFormulario = () => {
+		setNombre("");
+		setEmail("");
+		setPassword("");
+		setRepetirPassword("");
+	};
+
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		validaciones();
+		try {
+			const url = "http://localhost:4000/api/veterinarios/registrar";
+			const response = await axios.post(url, {
+				nombre,
+				email,
+				password,
+			});
+
+			setAlerta({ msg: "Cuenta creada exitosamente", error: false });
+
+			reiniciaFormulario();
+		} catch (error) {
+			setAlerta({
+				msg: Object.values(error.response.data).toString(),
+				error: true,
+			});
+			console.error(error);
+		}
+	};
+
+	const { msg } = alerta;
+
 	return (
 		<>
 			<section className="title-page">
 				<h1>
 					Crea tu cuenta y administra{" "}
-					<span className="text-orange-600">tus pacientes</span>
+					<span className="highlight">tus pacientes</span>
 				</h1>
 			</section>
 			<section className="form">
 				<div className="card">
-					<form action="#"
-						onClick={handleSubmit}
-					>
+					{msg && <Alerta alerta={alerta} />}
+
+					<form action="#" onSubmit={handleSubmit}>
 						<div className="pb-5">
 							<label htmlFor="email">nombre</label>
 							<input
@@ -51,6 +83,7 @@ const Registro = () => {
 								autoComplete="false"
 								value={nombre}
 								onChange={(e) => setNombre(e.target.value)}
+								onClick={(e) => e.preventDefault()}
 							/>
 						</div>
 						<div className="pb-5">
@@ -90,7 +123,7 @@ const Registro = () => {
 							/>
 						</div>
 						<div className="pb-5 pt-5">
-							<input type="submit" value="inicia sesión" />
+							<input type="submit" value="crear cuenta" />
 						</div>
 						<nav>
 							<Link to="/">

@@ -1,13 +1,12 @@
-
 import { Link } from "react-router";
 
 const OlvidePassword = () => {
-  return (
-    		<>
+	return (
+		<>
 			<section className="title-page">
 				<h1>
-          Recupera tu <span className="accent">acceso</span> y no pierdas{" "}
-					<span className="accent">cuenta</span>
+					Recupera tu <span className="highlight">acceso</span> y no pierdas{" "}
+					<span className="highlight">tu cuenta</span>
 				</h1>
 			</section>
 			<section className="form">
@@ -27,16 +26,22 @@ const OlvidePassword = () => {
 							<input type="submit" value="enviar instrucciones" />
 						</div>
 					</form>
-						<nav>
+					<nav>
 						<Link to="/">
-								<p>Ya estás registrado?</p> <p><span className="accent">Inicia sesión</span></p>
-							</Link>
-						<Link to="/registro"><p>No tienes una cuenta?</p> <span className="accent">Regístrate</span></Link>
+							<p>Ya estás registrado?</p>{" "}
+							<p>
+								<span className="highlight">Inicia sesión</span>
+							</p>
+						</Link>
+						<Link to="/registro">
+							<p>No tienes una cuenta?</p>{" "}
+							<span className="highlight">Regístrate</span>
+						</Link>
 					</nav>
 				</div>
 			</section>
 		</>
-  )
-}
+	);
+};
 
-export default OlvidePassword
+export default OlvidePassword;
