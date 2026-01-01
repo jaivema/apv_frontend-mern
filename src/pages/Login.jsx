@@ -1,6 +1,30 @@
 import { Link } from "react-router";
+import {useState} from "react";
+import useAuth from "../hooks/useAuth";
+import Alerta from "../components/Alerta";
+import clienteAxios from "../config/axios";
 
 const Login = () => {
+	const [email, setEmail] = useState('');
+	const [password, setPassword] = useState('');
+	const [alerta, setAlerta] = useState({ msg: '', error: false });
+	const { msg } = alerta;
+	const { auth } = useAuth();
+
+	const handleSubmit = async e => {
+		e.preventDefault();
+		if([email, password].includes('')) {
+			setAlerta({ msg: 'Todos los campos son obligatorios', error: true });
+			return;
+		}
+		try {
+			const { data } = await clienteAxios.post('/veterinarios/login', { email, password });
+			localStorage.setItem('token', data.token);
+			setAlerta({ msg: data.msg, error: false });
+		} catch (error) {
+			setAlerta({ msg: error.response.data.msg, error: true });
+		}
+	}
 	return (
 		<>
 			<section className="title-page">
@@ -11,7 +35,8 @@ const Login = () => {
 			</section>
 			<section className="form">
 				<div className="card">
-					<form action="#">
+					{msg && <Alerta alerta={alerta} />}
+					<form action="#" onSubmit={handleSubmit}>
 						<div className="pb-5">
 							<label htmlFor="email">email</label>
 							<input
@@ -20,6 +45,8 @@ const Login = () => {
 								name="email"
 								placeholder="Email de registro"
 								autoComplete="false"
+								value={email}
+								onChange={e => setEmail(e.target.value)}
 							/>
 						</div>
 						<div className="pb-5">
@@ -30,6 +57,8 @@ const Login = () => {
 								name="password"
 								placeholder="Palabra clave"
 								autoComplete="false"
+								value={password}
+								onChange={e => setPassword(e.target.value)}
 							/>
 						</div>
 						<div className="pb-5 pt-5">

@@ -14,7 +14,7 @@ const ConfirmarCuenta = () => {
 		const confirmarCuenta = async () => {
 			try {
 				const url = `/veterinarios/confirmar/${token}`;
-				const { data } = await clienteAxios(url);
+				await clienteAxios(url);
 
 				setCuentaConfirmada(true);
 				setAlerta({

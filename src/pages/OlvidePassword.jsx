@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Alerta from "../components/Alerta";
 import clienteAxios from "../config/axios";
+import useAuth from "../hooks/useAuth";
 
 const OlvidePassword = () => {
 	const [email, setEmail] = useState('');
 	const [alerta, setAlerta] = useState({msg: '', error: false});
 	const { msg } = alerta;
+	const { auth } = useAuth();
 
 	const handleSubmit = async e => {
 		e.preventDefault();
