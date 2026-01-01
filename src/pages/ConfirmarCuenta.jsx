@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
-import axios from "axios";
+import clienteAxios from "../config/axios";
 import Alerta from "../components/Alerta";
 
 const ConfirmarCuenta = () => {
@@ -10,13 +10,11 @@ const ConfirmarCuenta = () => {
 	const params = useParams();
 	const { token } = params;
 
-  const URL_BACKEND = import.meta.env.VITE_BACKEND_URL;
-
 	useEffect(() => {
 		const confirmarCuenta = async () => {
 			try {
-				const url = `${URL_BACKEND}/veterinarios/confirmar/${token}`;
-				const { data } = await axios(url);
+				const url = `/veterinarios/confirmar/${token}`;
+				const { data } = await clienteAxios(url);
 
 				setCuentaConfirmada(true);
 				setAlerta({
