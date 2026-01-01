@@ -1,6 +1,5 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {useState} from "react";
-import useAuth from "../hooks/useAuth";
 import Alerta from "../components/Alerta";
 import clienteAxios from "../config/axios";
 
@@ -9,7 +8,8 @@ const Login = () => {
 	const [password, setPassword] = useState('');
 	const [alerta, setAlerta] = useState({ msg: '', error: false });
 	const { msg } = alerta;
-	const { auth } = useAuth();
+
+	const navigate = useNavigate();
 
 	const handleSubmit = async e => {
 		e.preventDefault();
@@ -20,6 +20,7 @@ const Login = () => {
 		try {
 			const { data } = await clienteAxios.post('/veterinarios/login', { email, password });
 			localStorage.setItem('token', data.token);
+			navigate('/admin');
 			setAlerta({ msg: data.msg, error: false });
 		} catch (error) {
 			setAlerta({ msg: error.response.data.msg, error: true });

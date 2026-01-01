@@ -1,12 +1,31 @@
 import { useState, useEffect, createContext } from "react";
+import clienteAxios from "../config/axios";
 
 const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
-	const [auth, setAuth] = useState({
-		// token: localStorage.getItem("token"),
-		// user: localStorage.getItem("user"),
-	});
+  const [auth, setAuth] = useState({});
+  
+  useEffect(() => {
+    const autenticarUsuario = async () => {
+      const token = localStorage.getItem("token");
+      if (!token) return;
+      const config = {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+      try {
+        const { data } = await clienteAxios("/veterinarios/perfil", config);
+        setAuth(data);
+      } catch (error) {
+        setAuth({});
+        console.error(error.response.data.msg)
+      }
+    }
+    autenticarUsuario();
+  }, [])
 	return (
 		<AuthContext.Provider value={{ auth, setAuth }}>
 			{children}
