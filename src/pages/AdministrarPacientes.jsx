@@ -1,8 +1,11 @@
 import useAuth from "../hooks/useAuth";
 
 const AdministrarPacientes = () => {
-	return (
+  const { auth } = useAuth();
+
+  return (
     <>
+      <h1>Hola de nuevo {auth.veterinario.nombre}</h1>
 			<div>Administrar Pacientes</div>
 		</>
 	);
