@@ -43,7 +43,7 @@ const Login = () => {
 							<label htmlFor="email">email</label>
 							<input
 								id="email"
-								type="text"
+								type="email"
 								name="email"
 								placeholder="Email de registro"
 								autoComplete="false"

@@ -12,7 +12,7 @@ const RutaProtegida = () => {
 	return (
 		<main>
 			<Header />
-			<div className="mx-5 gap-10 lg:grid lg:grid-cols-2">
+			<div className="container mx-auto flex flex-col gap-10 md:flex-row">
 				<Outlet />
 			</div>
 			<Footer />
