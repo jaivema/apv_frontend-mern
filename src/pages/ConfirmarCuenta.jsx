@@ -10,26 +10,28 @@ const ConfirmarCuenta = () => {
 	const params = useParams();
 	const { token } = params;
 
-	useEffect(() => {
-		const confirmarCuenta = async () => {
-			try {
-				const url = `/veterinarios/confirmar/${token}`;
-				await clienteAxios(url);
+	const confirmarCuenta = async () => {
+		try {
+			const url = `/veterinarios/confirmar/${token}`;
 
-				setCuentaConfirmada(true);
-				setAlerta({
-					msg: "Cuenta confirmada exitosamente",
-					error: false,
-				});
-			} catch (error) {
-				setAlerta({
-					msg: Object.values(error.response.data).toString(),
-					error: true,
-				});
-				console.log(error);
-			}
-			setCargando(false);
-		};
+			await clienteAxios(url);
+
+			setCuentaConfirmada(true);
+			setAlerta({
+				msg: "Cuenta confirmada exitosamente",
+				error: false,
+			});
+		} catch (error) {
+			setAlerta({
+				msg: Object.values(error.response.data).toString(),
+				error: true,
+			});
+			console.log(error);
+		}
+		setCargando(false);
+	};
+	
+	useEffect(() => {
 		confirmarCuenta();
 	}, []);
 

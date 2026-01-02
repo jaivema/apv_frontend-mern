@@ -9,7 +9,7 @@ const Login = () => {
 	const [password, setPassword] = useState('');
 	const [alerta, setAlerta] = useState({ msg: '', error: false });
 	const { msg } = alerta;
-	const {autenticarUsuario} = useAuth();
+	const {iniciarSesion} = useAuth();
 	const navigate = useNavigate();
 
 	const handleSubmit = async e => {
@@ -21,7 +21,7 @@ const Login = () => {
 		try {
 			const { data } = await clienteAxios.post('/veterinarios/login', { email, password });
 			localStorage.setItem('token', data.token);
-			await autenticarUsuario();
+			await iniciarSesion();
 			navigate('/admin');
 		} catch (error) {
 			setAlerta({ msg: error.response.data.msg, error: true });

@@ -7,7 +7,7 @@ const AuthProvider = ({ children }) => {
 	const [auth, setAuth] = useState({});
 	const [cargando, setCargando] = useState(true);
 
-	const autenticarUsuario = async () => {
+	const iniciarSesion = async () => {
 		const token = localStorage.getItem("token");
 		if (!token) {
 			setCargando(false);
@@ -18,26 +18,38 @@ const AuthProvider = ({ children }) => {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${token}`,
 			},
-    };
-    
+		};
+
 		try {
 			const { data } = await clienteAxios("/veterinarios/perfil", config);
-			setAuth(data);
+			setAuth({
+				veterinario: {
+					nombre: data.veterinario.nombre,
+					email: data.veterinario.email,
+					token,
+					_id: data.veterinario._id,
+				},
+			});
 		} catch (error) {
 			setAuth({});
 			console.error(error.response.data.msg);
 		} finally {
 			setCargando(false);
 		}
-  };
-  
+	};
+
+	const cerrarSesion = () => {
+		localStorage.removeItem("token");
+		setAuth({});
+	};
+
 	useEffect(() => {
-		autenticarUsuario();
-  }, []);
-  
+		iniciarSesion();
+	}, []);
+
 	return (
 		<AuthContext.Provider
-			value={{ auth, setAuth, cargando, autenticarUsuario }}
+			value={{ auth, setAuth, cargando, iniciarSesion, cerrarSesion }}
 		>
 			{children}
 		</AuthContext.Provider>

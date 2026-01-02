@@ -40,7 +40,7 @@ const Registro = () => {
 		e.preventDefault();
 		validaciones();
 		try {
-			const url = `/veterinarios/registrar`
+			const url = `/veterinarios/registro`
 			await clienteAxios.post(url, {
 				nombre,
 				email,

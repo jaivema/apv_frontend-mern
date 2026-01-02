@@ -22,7 +22,7 @@ main{
 }
 header{
   @apply text-orange-700/90 bg-gray-300;
-  @apply text-4xl italic text-center font-light text-balance;
+  @apply py-1 px-2 italic text-left font-bold text-balance;
 }
 h1{
   @apply text-5xl; 
@@ -52,7 +52,7 @@ section.title-page{
 
 
 footer{
-  @apply p-5 bg-gray-300 text-center;
+  @apply p-1 bg-gray-300 text-center;
 }
 
 
