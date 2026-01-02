@@ -1,25 +1,35 @@
 import { useState } from "react";
 import Alerta from "./Alerta";
+import usePacientes from "../hooks/usePacientes";
 
 const Formulario = () => {
-	const [mascota, setMascota] = useState("");
-	const [propietario, setPropietario] = useState("");
-	const [emailPropietario, setEmailPropietario] = useState("");
+  const [mascota, setMascota] = useState("");
+  const [propietario, setPropietario] = useState("");
+  const [emailPropietario, setEmailPropietario] = useState("");
 	const [fechaAlta, setFechaAlta] = useState(
 		new Date().toISOString().split("T")[0]
 	);
 	const [sintomas, setSintomas] = useState("");
 	const [alerta, setAlerta] = useState({ msg: "", error: false });
-	const { msg } = alerta;
+  const { msg } = alerta;
+  const { guardarPaciente } = usePacientes();
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		if (
-			[mascota, propietario, emailPropietario, fechaAlta, sintomas].includes("")
+    if (
+      [mascota, propietario, emailPropietario, fechaAlta, sintomas].includes("")
 		) {
 			setAlerta({ msg: "Todos los campos son obligatorios", error: true });
 			return;
-		}
+    }
+    
+    guardarPaciente({
+      nombre: mascota,
+      propietario,
+      email: emailPropietario,
+      fecha: fechaAlta,
+      sintomas
+    });
 		limpiar();
 		setAlerta({ msg: "", error: false });
 	};
@@ -38,10 +48,10 @@ const Formulario = () => {
 
 			<form action="#" onSubmit={handleSubmit} className="card">
 				<div className="mb-5">
-					<label htmlFor="nombre-mascota">Nombre mascota</label>
+					<label htmlFor="nombreMascota">Nombre mascota</label>
 					<input
             type="text"
-						id="nombre-mascota"
+						id="nombreMascota"
             name="mascota"
 						placeholder="Nombre de la mascota"
 						value={mascota}
@@ -60,10 +70,10 @@ const Formulario = () => {
 					/>
 				</div>
 				<div className="mb-5">
-					<label htmlFor="email-propietario">Email</label>
+					<label htmlFor="emailPropietario">Email</label>
 					<input
             type="email"
-						id="email-propietario"
+						id="emailPropietario"
             name="email_propietario"
 						placeholder="Email del propietario"
 						value={emailPropietario}
@@ -71,10 +81,10 @@ const Formulario = () => {
 					/>
 				</div>
 				<div className="mb-5">
-					<label htmlFor="alta">Alta</label>
+					<label htmlFor="fechaAlta">Alta</label>
 					<input
 						type="date"
-            id="alta"
+            id="fechaAlta"
             name="fecha_alta"
 						value={fechaAlta}
 						onChange={(e) => setFechaAlta(e.target.value)}

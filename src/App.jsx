@@ -8,24 +8,30 @@ import OlvidePassword from "./pages/OlvidePassword";
 import NuevoPassword from "./pages/NuevoPassword";
 import AdministrarPacientes from "./pages/AdministrarPacientes";
 import { AuthProvider } from "./context/AuthProvider";
+import { PacientesProvider } from "./context/PacientesProvider";
 
 function App() {
 	return (
 		<BrowserRouter>
 			<AuthProvider>
-				<Routes>
-					<Route path="/" element={<AuthLayout />}>
-						<Route index element={<Login />} />
-						<Route path="registro" element={<Registro />} />
-						<Route path="confirmar/:token" element={<ConfirmarCuenta />} />
-						<Route path="olvide-password" element={<OlvidePassword />} />
-						<Route path="olvide-password/:token" element={<NuevoPassword />} />
-					</Route>
-					
-					<Route path="/admin" element={<RutaProtegida />}>
-						<Route index element={<AdministrarPacientes/>} />
-					</Route>
-				</Routes>
+				<PacientesProvider>
+					<Routes>
+						<Route path="/" element={<AuthLayout />}>
+							<Route index element={<Login />} />
+							<Route path="registro" element={<Registro />} />
+							<Route path="confirmar/:token" element={<ConfirmarCuenta />} />
+							<Route path="olvide-password" element={<OlvidePassword />} />
+							<Route
+								path="olvide-password/:token"
+								element={<NuevoPassword />}
+							/>
+						</Route>
+
+						<Route path="/admin" element={<RutaProtegida />}>
+							<Route index element={<AdministrarPacientes />} />
+						</Route>
+					</Routes>
+				</PacientesProvider>
 			</AuthProvider>
 		</BrowserRouter>
 	);

@@ -43,6 +43,10 @@ input[type="submit"], input[type="reset"]{
   @apply text-white uppercase font-bold hover:bg-orange-700/90;
 }
 
+input[type="email"]{
+  @apply lowercase;
+}
+
 nav{
   @apply flex flex-col items-center gap-4; 
   @apply sm:flex-row sm:justify-around;

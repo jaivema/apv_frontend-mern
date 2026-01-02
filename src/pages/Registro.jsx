@@ -75,10 +75,10 @@ const Registro = () => {
 
 					<form action="#" onSubmit={handleSubmit}>
 						<div className="pb-5">
-							<label htmlFor="email">nombre</label>
+							<label htmlFor="nombre">nombre</label>
 							<input
-								id="nombre"
 								type="text"
+								id="nombre"
 								name="nombre"
 								placeholder="Nombre de registro"
 								autoComplete="false"
@@ -90,8 +90,8 @@ const Registro = () => {
 						<div className="pb-5">
 							<label htmlFor="email">email</label>
 							<input
+								type="email"
 								id="email"
-								type="text"
 								name="email"
 								placeholder="Email de registro"
 								autoComplete="false"
@@ -102,8 +102,8 @@ const Registro = () => {
 						<div className="pb-5">
 							<label htmlFor="password">password</label>
 							<input
-								id="password"
 								type="password"
+								id="password"
 								name="password"
 								placeholder="Palabra clave"
 								autoComplete="false"
@@ -114,8 +114,8 @@ const Registro = () => {
 						<div className="pb-5">
 							<label htmlFor="repeat-password">repetir password</label>
 							<input
-								id="repeat-password"
 								type="password"
+								id="repeat-password"
 								name="repetir-password"
 								placeholder="Repite la palabra clave"
 								autoComplete="false"
