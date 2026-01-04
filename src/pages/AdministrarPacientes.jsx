@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import Formulario from "../components/Formulario";
 import ListadoPacientes from "../components/ListadoPacientes";
+import usePacientes from "../hooks/usePacientes";
 
 const AdministrarPacientes = () => {
 	const [mostrarFormulario, setMostrarFormulario] = useState(false);
+	const { paciente } = usePacientes();
+	useEffect(() => {
+	if (paciente?._id) {
+		setMostrarFormulario(true);
+	}	
+	}, [paciente])
+	
 	return (
 		<>
 			<div className="flex flex-col md:w-1/2 lg:w-2/5">
@@ -15,7 +23,7 @@ const AdministrarPacientes = () => {
 					className="btn"
 					onClick={() => setMostrarFormulario(!mostrarFormulario)}
 				>
-					{mostrarFormulario ? "cerrar formulario" : "nuevo paciente"}
+					{mostrarFormulario ? "cerrar formulario" : "abrir formulario"}
 				</button>
 				<div className={`${mostrarFormulario ? "block" : "hidden"} `}>
 					<Formulario />

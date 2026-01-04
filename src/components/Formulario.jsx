@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Alerta from "./Alerta";
 import usePacientes from "../hooks/usePacientes";
 
 const Formulario = () => {
+	const [id, setId] = useState(null);
   const [nombreMascota, setNombreMascota] = useState("");
   const [propietario, setPropietario] = useState("");
   const [emailPropietario, setEmailPropietario] = useState("");
@@ -12,18 +13,31 @@ const Formulario = () => {
 	const [sintomas, setSintomas] = useState("");
 	const [alerta, setAlerta] = useState({ msg: "", error: false });
   const { msg } = alerta;
-  const { guardarPaciente } = usePacientes();
+  const { guardarPaciente, paciente } = usePacientes();
 
+	useEffect(() => {
+		if (paciente._id) {
+			setId(paciente._id);
+			setNombreMascota(paciente.nombre);
+			setPropietario(paciente.propietario);
+			setEmailPropietario(paciente.email);
+			const fecha = new Date(paciente.fecha).toISOString().split("T")[0];
+			setFechaAlta(fecha);
+			setSintomas(paciente.sintomas);
+		}
+	},[paciente]);
+	
 	const handleSubmit = (e) => {
 		e.preventDefault();
     if (
-      [mascota, propietario, emailPropietario, fechaAlta, sintomas].includes("")
+      [nombreMascota, propietario, emailPropietario, fechaAlta, sintomas].includes("")
 		) {
 			setAlerta({ msg: "Todos los campos son obligatorios", error: true });
 			return;
     }
 
-    guardarPaciente({
+		guardarPaciente({
+			_id: id,
       nombre: nombreMascota,
       propietario,
       email: emailPropietario,
@@ -31,11 +45,12 @@ const Formulario = () => {
       sintomas
     });
 		limpiar();
-		setAlerta({ msg: "", error: false });
+		setAlerta({ msg: "Guardado correctamente", error: false });
 	};
 
 	const limpiar = () => {
-		setMascota("");
+		setId(null);
+		setNombreMascota("");
 		setPropietario("");
 		setEmailPropietario("");
 		setFechaAlta(new Date().toISOString().split("T")[0]);
@@ -48,10 +63,8 @@ const Formulario = () => {
 
 			<form action="#" onSubmit={handleSubmit} className="card">
 				<div className="mb-5">
-					<label htmlFor="nombreMascota">Nombre mascota</label>
 					<input
             type="text"
-						id="nombreMascota"
             name="nombre_mascota"
 						placeholder="Nombre de la mascota"
 						value={nombreMascota}
@@ -59,10 +72,8 @@ const Formulario = () => {
 					/>
 				</div>
 				<div className="mb-5">
-					<label htmlFor="propietario">Nombre propietario</label>
 					<input
             type="text"
-						id="propietario"
             name="propietario"
 						placeholder="Nombre del propietario"
 						value={propietario}
@@ -70,10 +81,8 @@ const Formulario = () => {
 					/>
 				</div>
 				<div className="mb-5">
-					<label htmlFor="emailPropietario">Email</label>
 					<input
             type="email"
-						id="emailPropietario"
             name="email_propietario"
 						placeholder="Email del propietario"
 						value={emailPropietario}
@@ -81,7 +90,7 @@ const Formulario = () => {
 					/>
 				</div>
 				<div className="mb-5">
-					<label htmlFor="fechaAlta">Alta</label>
+					<label htmlFor="fechaAlta">fecha de alta</label>
 					<input
 						type="date"
             id="fechaAlta"
@@ -103,7 +112,7 @@ const Formulario = () => {
 				</div>
 
 				<div className="flex gap-2">
-					<input type="submit" value="enviar" />
+					<input type="submit" value={id ? "actualizar" : "enviar"} />
 					<input type="reset" onClick={limpiar} value="limpiar" />
 				</div>
 			</form>

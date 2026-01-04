@@ -49,7 +49,13 @@ const AuthProvider = ({ children }) => {
 
 	return (
 		<AuthContext.Provider
-			value={{ auth, setAuth, cargando, iniciarSesion, cerrarSesion }}
+			value={{
+				auth,
+				setAuth,
+				cargando,
+				iniciarSesion,
+				cerrarSesion
+			}}
 		>
 			{children}
 		</AuthContext.Provider>

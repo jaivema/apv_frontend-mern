@@ -1,4 +1,7 @@
+import usePacientes from "../hooks/usePacientes";
+
 const Paciente = ({ paciente }) => {
+	const { editarPaciente } = usePacientes();
 	const { _id, nombre, propietario, email, fecha, sintomas } = paciente;
   const formatearFecha = (fecha) => {
     const formato = new Date(fecha);
@@ -49,7 +52,7 @@ const Paciente = ({ paciente }) => {
 					</p>
         </li>
         <li className="flex justify-evenly mt-5">
-          <button type="button" className="text-green-800 px-2">Editar</button>
+          <button type="button" className="text-green-800 px-2" onClick= {()=> editarPaciente(paciente)}>Editar</button>
           <button type="button" className="text-red-800">Eliminar</button>
         </li>
       </ul>

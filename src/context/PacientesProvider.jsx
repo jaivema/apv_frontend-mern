@@ -1,53 +1,80 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext, useState } from "react";
 import clienteAxios from "../config/axios";
 
 const PacientesContext = createContext();
 const PacientesProvider = ({ children }) => {
-  const [pacientes, setPacientes] = useState([]);
-  const obtenerPacientes = async () => {
-    try {
-      const token = localStorage.getItem("token");
+	const [pacientes, setPacientes] = useState([]);
+	const [paciente, setPaciente] = useState([]);
 
-      if (!token) return;
-      const config = {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      };
-      const { data } = await clienteAxios("/pacientes", config);
-
-      setPacientes(data);
-
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    obtenerPacientes();
-  }, []);
-
-	const guardarPaciente = async (paciente) => {
+	const obtenerPacientes = async () => {
+		console.log("obtenerPacientes");
 		try {
 			const token = localStorage.getItem("token");
+
+			if (!token) return;
 			const config = {
 				headers: {
 					"Content-Type": "application/json",
 					Authorization: `Bearer ${token}`,
 				},
 			};
-			const { data } = await clienteAxios.post("/pacientes", paciente, config);
-      const { createdAt, updatesAt, __v, ...pacienteAlmacenado } = data;
-      
-      setPacientes([pacienteAlmacenado, ...pacientes]);
-    } catch (error) {
-			console.log("error en guardarPaciente");
-			console.log(error);
+			const { data } = await clienteAxios("/pacientes", config);
+
+			setPacientes(data);
+		} catch (error) {
+			console.error(error);
 		}
 	};
+
+	const editarPaciente = (paciente) => {
+		console.log("editarPaciente:", paciente);
+		return setPaciente(paciente);
+	};
+
+	const guardarPaciente = async (paciente) => {
+		const token = localStorage.getItem("token");
+		const config = {
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${token}`,
+			},
+		};
+		if (paciente._id) {
+			try {
+        const { data } = await clienteAxios.put(`/pacientes/${paciente._id}`, paciente, config);
+        const pacientesActualizados = pacientes.map(
+          pacienteState => pacienteState._id === data._id ? data : pacienteState);
+        setPacientes(pacientesActualizados);
+      } catch (error) {
+        
+      }
+		} else {
+			try {
+				const { data } = await clienteAxios.post(
+					"/pacientes",
+					paciente,
+					config
+				);
+				const { createdAt, updatesAt, __v, ...pacienteAlmacenado } = data;
+
+				setPacientes([pacienteAlmacenado, ...pacientes]);
+			} catch (error) {
+				console.log("error en guardarPaciente");
+				console.log(error);
+			}
+		}
+	};
+
 	return (
-		<PacientesContext.Provider value={{ pacientes, guardarPaciente }}>
+		<PacientesContext.Provider
+			value={{
+				pacientes,
+				paciente,
+				obtenerPacientes,
+				guardarPaciente,
+				editarPaciente,
+			}}
+		>
 			{children}
 		</PacientesContext.Provider>
 	);

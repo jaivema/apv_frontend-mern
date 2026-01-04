@@ -46,7 +46,7 @@ const ConfirmarCuenta = () => {
 			</section>
 			<section>
         <div className="card">
-          {!cargando && <Alerta alerta={alerta} />}
+        {!cargando && <Alerta alerta={alerta} />}
 				{cuentaConfirmada && (
           <nav>
 						<Link to="/">
