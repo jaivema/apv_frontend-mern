@@ -3,7 +3,7 @@ import Alerta from "./Alerta";
 import usePacientes from "../hooks/usePacientes";
 
 const Formulario = () => {
-  const [mascota, setMascota] = useState("");
+  const [nombreMascota, setNombreMascota] = useState("");
   const [propietario, setPropietario] = useState("");
   const [emailPropietario, setEmailPropietario] = useState("");
 	const [fechaAlta, setFechaAlta] = useState(
@@ -22,9 +22,9 @@ const Formulario = () => {
 			setAlerta({ msg: "Todos los campos son obligatorios", error: true });
 			return;
     }
-    
+
     guardarPaciente({
-      nombre: mascota,
+      nombre: nombreMascota,
       propietario,
       email: emailPropietario,
       fecha: fechaAlta,
@@ -52,10 +52,10 @@ const Formulario = () => {
 					<input
             type="text"
 						id="nombreMascota"
-            name="mascota"
+            name="nombre_mascota"
 						placeholder="Nombre de la mascota"
-						value={mascota}
-						onChange={(e) => setMascota(e.target.value)}
+						value={nombreMascota}
+						onChange={(e) => setNombreMascota(e.target.value)}
 					/>
 				</div>
 				<div className="mb-5">

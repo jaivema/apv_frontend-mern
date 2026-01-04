@@ -8,8 +8,8 @@
 
 @layer card{
   .card{
-    @apply shadow-lg shadow-black/30 mb-5 px-5 py-10 rounded bg-white/40;
-    @apply font-mono tracking-wide text-xl max-w-3xl mx-auto;
+    @apply shadow-lg shadow-black/30 mb-5 px-5 py-10 rounded
+    bg-white/40 font-mono tracking-wide text-xl max-w-3xl mx-auto;
   }
 }
 
@@ -22,8 +22,8 @@ main{
 }
 
 header{
-  @apply text-orange-700/90 bg-gray-300;
-  @apply py-1 px-2 italic text-left font-bold text-balance;
+  @apply text-orange-700/90 bg-gray-300
+  py-1 px-2 italic text-left font-bold text-balance;
 }
 
 h1{
@@ -38,18 +38,18 @@ input{
   @apply w-full border border-gray-400 p-2 bg-gray-300;
 }
 
-input[type="submit"], input[type="reset"]{
-  @apply bg-black w-full rounded p-3; 
-  @apply text-white uppercase font-bold hover:bg-orange-700/90;
+input[type="submit"], input[type="reset"], .btn {
+  @apply bg-black rounded p-3 mt-10 mb-5
+  text-white uppercase font-bold hover:bg-orange-700/90;
 }
 
-input[type="email"]{
+form input[type="email"]{
   @apply lowercase;
 }
 
 nav{
-  @apply flex flex-col items-center gap-4; 
-  @apply sm:flex-row sm:justify-around;
+  @apply flex flex-col items-center gap-4
+  sm:flex-row sm:justify-around;
 }
 
 nav a{
@@ -68,6 +68,6 @@ footer{
   @apply text-orange-600;
 }
 
-@utility btn{
-  @apply text-xs uppercase font-bold text-orange-600 bg-gray-400/80 mt-10 py-2;
+.listado-datos .clave{
+  @apply text-orange-800 font-bold;
 }
