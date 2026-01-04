@@ -7,7 +7,6 @@ const PacientesProvider = ({ children }) => {
 	const [paciente, setPaciente] = useState([]);
 
 	const obtenerPacientes = async () => {
-		console.log("obtenerPacientes");
 		try {
 			const token = localStorage.getItem("token");
 
@@ -27,7 +26,6 @@ const PacientesProvider = ({ children }) => {
 	};
 
 	const editarPaciente = (paciente) => {
-		console.log("editarPaciente:", paciente);
 		return setPaciente(paciente);
 	};
 
@@ -41,13 +39,16 @@ const PacientesProvider = ({ children }) => {
 		};
 		if (paciente._id) {
 			try {
-        const { data } = await clienteAxios.put(`/pacientes/${paciente._id}`, paciente, config);
-        const pacientesActualizados = pacientes.map(
-          pacienteState => pacienteState._id === data._id ? data : pacienteState);
-        setPacientes(pacientesActualizados);
-      } catch (error) {
-        
-      }
+				const { data } = await clienteAxios.put(
+					`/pacientes/${paciente._id}`,
+					paciente,
+					config
+				);
+				const pacientesActualizados = pacientes.map((pacienteState) =>
+					pacienteState._id === data._id ? data : pacienteState
+				);
+				setPacientes(pacientesActualizados);
+			} catch (error) {}
 		} else {
 			try {
 				const { data } = await clienteAxios.post(
@@ -65,6 +66,32 @@ const PacientesProvider = ({ children }) => {
 		}
 	};
 
+	const eliminarPaciente = async id => {
+    const confirmar = confirm("¿Deseas eliminar este paciente?");
+    
+		if (confirmar) {
+			try {
+				const token = localStorage.getItem("token");
+				const config = {
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${token}`,
+					},
+        };
+        await clienteAxios.delete(
+          `/pacientes/${id}`,
+          config);
+
+				const pacientesActualizados = pacientes.filter(
+					(pacienteState) => pacienteState._id !== id
+				);
+				setPacientes(pacientesActualizados);
+      } catch (error) {
+        console.error(error);
+      }
+		}
+	};
+
 	return (
 		<PacientesContext.Provider
 			value={{
@@ -73,6 +100,7 @@ const PacientesProvider = ({ children }) => {
 				obtenerPacientes,
 				guardarPaciente,
 				editarPaciente,
+				eliminarPaciente,
 			}}
 		>
 			{children}

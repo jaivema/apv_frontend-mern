@@ -62,7 +62,7 @@ const Formulario = () => {
 			{msg && <Alerta alerta={alerta} />}
 
 			<form action="#" onSubmit={handleSubmit} className="card">
-				<div className="mb-5">
+				<div id="form-masc" className="mb-5">
 					<input
             type="text"
             name="nombre_mascota"
