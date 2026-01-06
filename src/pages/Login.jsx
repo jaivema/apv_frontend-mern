@@ -20,7 +20,7 @@ const Login = () => {
 		}
 		try {
 			const { data } = await clienteAxios.post('/veterinarios/login', { email, password });
-			localStorage.setItem('token', data.token);
+			localStorage.setItem('apv_token', data.token);
 			await iniciarSesion();
 			navigate('/admin');
 		} catch (error) {

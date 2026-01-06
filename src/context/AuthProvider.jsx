@@ -8,7 +8,7 @@ const AuthProvider = ({ children }) => {
 	const [cargando, setCargando] = useState(true);
 
 	const iniciarSesion = async () => {
-		const token = localStorage.getItem("token");
+		const token = localStorage.getItem("apv_token");
 		if (!token) {
 			setCargando(false);
 			return;
@@ -34,7 +34,7 @@ const AuthProvider = ({ children }) => {
 	};
 
 	const cerrarSesion = () => {
-		localStorage.removeItem("token");
+		localStorage.removeItem("apv_token");
 		setAuth({});
 	};
 

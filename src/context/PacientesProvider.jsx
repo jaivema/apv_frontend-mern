@@ -17,6 +17,7 @@ const PacientesProvider = ({ children }) => {
 	};
 
 	const editarPaciente = (paciente) => {
+		obtenerPacientes();
 		return setPaciente(paciente);
 	};
 

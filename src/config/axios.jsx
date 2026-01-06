@@ -9,7 +9,7 @@ const clienteAxios = axios.create({
 });
 clienteAxios.interceptors.request.use(
 	(config) => {
-		const token = localStorage.getItem("token");
+		const token = localStorage.getItem("apv_token");
 
 		if (token) {
 			config.headers.Authorization = `Bearer ${token}`;
@@ -25,7 +25,7 @@ clienteAxios.interceptors.response.use(
 	(response) => response,
 	(error) => {
 		if (error.response?.status === 401) {
-			localStorage.removeItem("token");
+			localStorage.removeItem("apv_token");
 		}
 		return Promise.reject(error);
 	}
