@@ -13,15 +13,9 @@ const AuthProvider = ({ children }) => {
 			setCargando(false);
 			return;
 		}
-		const config = {
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${token}`,
-			},
-		};
-
+		
 		try {
-			const { data } = await clienteAxios("/veterinarios/perfil", config);
+			const { data } = await clienteAxios("/veterinarios/perfil");
 			setAuth({
 				veterinario: {
 					nombre: data.veterinario.nombre,
@@ -32,7 +26,8 @@ const AuthProvider = ({ children }) => {
 			});
 		} catch (error) {
 			setAuth({});
-			console.error(error.response.data.msg);
+			console.error("error en la autenticación");
+			console.error(error);
 		} finally {
 			setCargando(false);
 		}

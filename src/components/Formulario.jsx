@@ -34,8 +34,8 @@ const Formulario = () => {
 		) {
 			setAlerta({ msg: "Todos los campos son obligatorios", error: true });
 			return;
-    }
-
+		}
+		
 		guardarPaciente({
 			_id: id,
       nombre: nombreMascota,
@@ -44,6 +44,7 @@ const Formulario = () => {
       fecha: fechaAlta,
       sintomas
     });
+		
 		limpiar();
 		setAlerta({ msg: "Guardado correctamente", error: false });
 	};
@@ -61,7 +62,7 @@ const Formulario = () => {
 		<>
 			{msg && <Alerta alerta={alerta} />}
 
-			<form action="#" onSubmit={handleSubmit} className="card">
+			<form onSubmit={handleSubmit} className="card">
 				<div id="form-masc" className="mb-5">
 					<input
             type="text"

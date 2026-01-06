@@ -38,7 +38,7 @@ const Login = () => {
 			<section className="form">
 				<div className="card">
 					{msg && <Alerta alerta={alerta} />}
-					<form action="#" onSubmit={handleSubmit}>
+					<form onSubmit={handleSubmit}>
 						<div className="pb-5">
 							<label htmlFor="email">email</label>
 							<input

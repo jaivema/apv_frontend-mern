@@ -81,7 +81,7 @@ const NuevoPassword = () => {
 			</section>
 			<section className="form">
 				<div className="card">
-					<form action="#" onSubmit={handleSubmit}>
+					<form onSubmit={handleSubmit}>
 						{msg && <Alerta alerta={alerta} />}
 						{tokenValido && (
 							<>
