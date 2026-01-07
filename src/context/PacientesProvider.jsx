@@ -1,11 +1,17 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
 import clienteAxios from "../config/axios";
+import useAuth from "../hooks/useAuth";
 
 const PacientesContext = createContext();
 const PacientesProvider = ({ children }) => {
 	const [pacientes, setPacientes] = useState([]);
 	const [paciente, setPaciente] = useState([]);
+	const { auth } = useAuth();
 
+	useEffect(() => {
+		obtenerPacientes();
+	}, [auth]);
+	
 	const obtenerPacientes = async () => {
 		try {
 			const { data } = await clienteAxios("/pacientes");

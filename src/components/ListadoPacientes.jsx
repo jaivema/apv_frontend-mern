@@ -1,13 +1,8 @@
-import { useEffect } from "react";
 import usePacientes from "../hooks/usePacientes";
 import Paciente from "./Paciente";
 
 const ListadoPacientes = () => {
-	const { pacientes, obtenerPacientes } = usePacientes();
-
-	useEffect(() => {
-		obtenerPacientes();
-	}, []);
+	const { pacientes } = usePacientes();
 
 	return (
 		<>
