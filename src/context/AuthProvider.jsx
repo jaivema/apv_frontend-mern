@@ -20,6 +20,8 @@ const AuthProvider = ({ children }) => {
 				veterinario: {
 					nombre: data.veterinario.nombre,
 					email: data.veterinario.email,
+					telefono: data.veterinario.telefono,
+					web: data.veterinario.web,
 					token,
 					_id: data.veterinario._id,
 				},
@@ -38,6 +40,17 @@ const AuthProvider = ({ children }) => {
 		setAuth({});
 	};
 
+	const actualizarPerfil = async (perfil) => {
+		const { veterinario } = perfil;
+		try {
+			const url = `/veterinarios/perfil/${perfil._id}`;
+			await clienteAxios.put(url, perfil);
+			return { msg: "Almacenado correctamente", error: false };
+		} catch (error) {
+			return { msg: error.response.data.msg, error: true };
+		}
+	}
+
 	useEffect(() => {
 		iniciarSesion();
 	}, []);
@@ -49,7 +62,8 @@ const AuthProvider = ({ children }) => {
 				setAuth,
 				cargando,
 				iniciarSesion,
-				cerrarSesion
+				cerrarSesion,
+				actualizarPerfil
 			}}
 		>
 			{children}

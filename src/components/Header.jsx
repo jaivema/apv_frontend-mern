@@ -11,9 +11,9 @@ const Header = () => {
 				<p>
 					Administrador de <span className="highlight">pacientes</span> | <span>{auth.veterinario.nombre}</span>
 				</p>
-				<nav className="flex flex-col items-center text-xs uppercase mt-5 md:mt-0">
+				<nav>
 					<Link to="/admin">pacientes</Link>
-					<Link to="/admin">perfil</Link>
+					<Link to="/admin/perfil">perfil</Link>
 					<button type="button" className="text-xs uppercase" onClick={cerrarSesion}>cerrar sesión</button>
 				</nav>
 			</div>

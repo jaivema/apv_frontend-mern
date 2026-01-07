@@ -46,7 +46,7 @@ const Login = () => {
 								type="email"
 								name="email"
 								placeholder="Email de registro"
-								autoComplete="false"
+								autoComplete="on"
 								value={email}
 								onChange={e => setEmail(e.target.value)}
 							/>
@@ -58,7 +58,7 @@ const Login = () => {
 								type="password"
 								name="password"
 								placeholder="Palabra clave"
-								autoComplete="false"
+								autoComplete="off"
 								value={password}
 								onChange={e => setPassword(e.target.value)}
 							/>

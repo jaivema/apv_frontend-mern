@@ -63,10 +63,10 @@ const Formulario = () => {
 			{msg && <Alerta alerta={alerta} />}
 
 			<form onSubmit={handleSubmit} className="card">
-				<div id="form-masc" className="mb-5">
+				<div className="mb-5">
 					<input
             type="text"
-            name="nombre_mascota"
+            name="nombre_	mascota"
 						placeholder="Nombre de la mascota"
 						value={nombreMascota}
 						onChange={(e) => setNombreMascota(e.target.value)}
@@ -86,6 +86,7 @@ const Formulario = () => {
             type="email"
             name="email_propietario"
 						placeholder="Email del propietario"
+						autoComplete="off"
 						value={emailPropietario}
 						onChange={(e) => setEmailPropietario(e.target.value)}
 					/>
@@ -107,6 +108,7 @@ const Formulario = () => {
             name="sintomas"
 						placeholder="Describe los sintomas"
 						className="w-full h-20"
+						autoComplete="off"
 						value={sintomas}
 						onChange={(e) => setSintomas(e.target.value)}
 					></textarea>

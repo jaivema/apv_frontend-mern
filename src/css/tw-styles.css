@@ -9,7 +9,7 @@
 @layer card{
   .card{
     @apply shadow-lg shadow-black/30 mb-5 px-5 py-10 rounded
-    bg-white/40 font-mono tracking-wide text-xl max-w-3xl mx-auto;
+    bg-white/40 font-mono tracking-wide text-xl max-w-3xl mx-auto mt-5;
   }
 }
 
@@ -48,8 +48,8 @@ form input[type="email"]{
 }
 
 nav{
-  @apply flex flex-col items-center gap-4
-  sm:flex-row sm:justify-around;
+  @apply text-xs uppercase mt-5 flex flex-col items-center gap-4
+  md:mt-0 sm:flex-row;
 }
 
 nav a{
