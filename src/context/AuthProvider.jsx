@@ -41,7 +41,6 @@ const AuthProvider = ({ children }) => {
 	};
 
 	const actualizarPerfil = async (perfil) => {
-		// const { veterinario } = perfil;
 		try {
 			const url = `/veterinarios/perfil/${perfil._id}`;
 			await clienteAxios.put(url, perfil);

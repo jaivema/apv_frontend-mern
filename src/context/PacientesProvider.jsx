@@ -9,7 +9,10 @@ const PacientesProvider = ({ children }) => {
 	const { auth } = useAuth();
 
 	useEffect(() => {
-		obtenerPacientes();
+		if (auth.veterinario) {
+			setPaciente([]);
+			obtenerPacientes();
+		}
 	}, [auth]);
 	
 	const obtenerPacientes = async () => {
@@ -58,6 +61,7 @@ const PacientesProvider = ({ children }) => {
 			console.error(error);
 		}finally {
 			obtenerPacientes();
+			setPaciente([]);
 		}
 	};
 
