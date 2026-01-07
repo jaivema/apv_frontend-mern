@@ -41,7 +41,7 @@ const AuthProvider = ({ children }) => {
 	};
 
 	const actualizarPerfil = async (perfil) => {
-		const { veterinario } = perfil;
+		// const { veterinario } = perfil;
 		try {
 			const url = `/veterinarios/perfil/${perfil._id}`;
 			await clienteAxios.put(url, perfil);
@@ -49,6 +49,10 @@ const AuthProvider = ({ children }) => {
 		} catch (error) {
 			return { msg: error.response.data.msg, error: true };
 		}
+	}
+
+	const actualizarPwd = async (pwd)=>{
+		console.log(pwd)
 	}
 
 	useEffect(() => {
@@ -63,7 +67,8 @@ const AuthProvider = ({ children }) => {
 				cargando,
 				iniciarSesion,
 				cerrarSesion,
-				actualizarPerfil
+				actualizarPerfil,
+				actualizarPwd
 			}}
 		>
 			{children}
