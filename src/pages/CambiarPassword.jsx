@@ -22,8 +22,8 @@ const CambiarPassword = () => {
 			});
 			return;
 		}
-		setAlerta({ msg: "", error: false });
-		await actualizarPwd(password);
+		const respuesta = await actualizarPwd(password);
+		setAlerta(respuesta);
 	};
 
 	return (

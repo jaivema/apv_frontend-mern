@@ -52,7 +52,15 @@ const AuthProvider = ({ children }) => {
 	}
 
 	const actualizarPwd = async (pwd)=>{
-		console.log(pwd)
+		try {
+			const url = '/veterinarios/actualizar-password'
+			const { data } = await clienteAxios.put(url, pwd);
+			console.log(data)
+			return {msg: data.msg}
+		} catch (error) {
+			console.log(error)
+			return { msg: error.response.data.msg, error: true};
+		}
 	}
 
 	useEffect(() => {
